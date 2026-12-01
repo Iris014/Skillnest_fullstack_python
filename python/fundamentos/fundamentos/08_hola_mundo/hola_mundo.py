@@ -79,9 +79,9 @@ listaLetra = ["P", "a", "r", "a", "n", "g", "a", "r", "i",
 print(listaLetra)
 palabra1 = listaLetra[0].upper() + listaLetra[1] + listaLetra[2] + listaLetra[3] + listaLetra[5] + listaLetra[10] + listaLetra[1]
 print(palabra1)
-palabra2 = listaLetra[9] + listaLetra[10] + listaLetra[2] + listaLetra[3]
+palabra2 = listaLetra[9].upper() + listaLetra[10] + listaLetra[2] + listaLetra[3]
 print(palabra2)
-palabra3 = listaLetra[1] + listaLetra[15] + listaLetra[1] + listaLetra[2]
+palabra3 = listaLetra[1].upper() + listaLetra[15] + listaLetra[1] + listaLetra[2]
 print(palabra3)
-palabra4 = listaLetra[11] + listaLetra[14] + listaLetra[20] + listaLetra[21]
+palabra4 = listaLetra[11].upper() + listaLetra[14] + listaLetra[20] + listaLetra[21]
 print(palabra4)
