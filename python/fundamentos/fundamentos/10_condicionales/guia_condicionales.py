@@ -1,484 +1,294 @@
-# I. Selección múltiple — 20 puntos
-# Seleccionen una alternativa por pregunta.
-# 1. ¿Qué imprime el saludo?
-# *
-# Mensaje inicial
-nombre = "Alex"
-print("Hola", nombre)
-# HolaAlex
-# nombre
-# Hola Alex
-# No imprime nada
-# 2. ¿Cuál es la función de pass?
-# *
-if 8 > 3:
-    pass
-# Dejar un bloque válido sin ejecutar ninguna acción
-# Finalizar Python
-# Mostrar False
-# Repetir una instrucción
-# 3. ¿Qué línea inicia una condición válida para comprobar que edad es igual a 18?
-# *
-# if edad = 18:
-# if edad == 18
-# if edad != 18:
-# if edad == 18:
-# 4. ¿Qué tipos tienen a, b, c, d y e, en ese orden?
-# *
-a = 8
-b = 2.5
-c = "8"
-d = True
-e = complex(3)
-# int, int, str, bool, float
-# int, float, str, bool, complex
-# str, float, int, bool, int
-# int, float, str, str, int
-# 5. ¿Qué afirmación es correcta?
-# *
-import random
-n = random.randint(5, 10)
-dia = random.choice(["lunes", "viernes"])
-# n nunca puede ser 10
-# n puede ser 5 o 10; dia será uno de los dos textos
-# dia será siempre lunes
-# n es necesariamente decimal
-# 6. ¿Qué valores imprime el siguiente ejemplo introductorio?
-# *
-for n in range(1, 4):
-    print(n)
-1, 2, 3, 4
-0, 1, 2
-4
-1, 2, 3
-# 7. ¿Cómo almacenar una nota decimal ingresada por teclado?
-# *
-nota = float(input("Nota: "))
-nota = int(input("Nota: "))
-nota = input("Nota: ")
-nota = str(input("Nota: "))
-# 8. ¿Qué imprime la conversión de tipos?
-# *
-# print(int(7.9), float(3), type("5"))
-# 8 3 <class 'int'>
-# 7.9 3.0 <class 'str'>
-# 7 3.0 <class 'str'>
-# 7 3 <class 'int'>
-# 9. Con nombre = "Sol" y edad = 16, ¿qué grupo contiene tres maneras válidas de imprimir exactamente Hola Sol 16?
-# *
-# print("Hola " + nombre + edad); print(nombre); print(edad)
-# print("Hola {nombre} {edad}"); print(nombre, edad); print(edad)
-# print("Hola", nombre); print("Hola", edad); print("Hola")
-# print(f"Hola {nombre} {edad}"); print("Hola {} {}".format(nombre, edad)); print("Hola %s %d" % (nombre, edad))
-# 10. ¿Qué resultado se obtiene?
-# *
-texto = "PYTHON web"
-print(texto.lower().replace("web", "3").upper())
-# python 3
-# PYTHON WEB
-# PYTHON 3
-# python web
-# 11. ¿Qué imprime este código?
-# *
-palabra = "banana"
-print(palabra.count("a"), palabra.find("na"), palabra[0])
-# 2 3 b
-# 3 2 b
-# 3 3 a
-# 3 -1 b
-# 12. ¿Qué secuencia de valores se imprime?
-# *
-print("A12".isalnum(), "ABC".isalpha(), "123".isdigit(), "ABC".islower(), "ABC".isupper())
-# True True True False True
-# True False True False True
-# False True True False True
-# True True False True False
-# 13. ¿Cómo queda la lista?
-# *
-datos = [4, 8, 12]
-datos[1] = 10
-datos.append(20)
-datos.pop(0)
-# [4, 10, 12]
-# [8, 12, 20]
-# [10, 12, 20]
-# [10, 12]
-# 14. ¿Qué expresión accede al número 9?
-# *
-matriz = [[2, 4, 6], [7, 8, 9]]
-# matriz[2][3]
-# matriz[0][2]
-# matriz[1][1]
-# matriz[1][2]
-# 15. ¿Qué imprime el código?
-# *
-a = [1, 2] * 2 + [3]
-print(a[1:4])
-# [2, 1, 2]
-# [1, 2, 1]
-# [2, 1, 2, 3]
-# [1, 2, 3]
-# 16. ¿Cuál instrucción permite obtener (2, 4, 6) a partir de t = (2, 4)?
-# *
-# t[2] = 6
-# t = t + (6,)
-# t.append(6)
-# t = t + (6)
-# 17. ¿Qué imprime la consulta de datos personales?
-# *
-p = {"nombre": "Sol", "edad": 16}
-print("edad" in p, p.get("curso", "Sin curso"), len(p))
-# True Sin curso 2
-# False Sin curso 2
-# True None 3
-# True curso 2
-# 18. ¿Qué método permite obtener pares de clave y valor?
-# *
-# .keys()
-# .values()
-# .items()
-# .clear()
-# 19. ¿Qué imprime el programa después de copiar el diccionario?
-# *
-a = {"x": 1}
-b = a.copy()
-b.update({"x": 2})
-a.clear()
-print(len(a), b["x"])
-# 1 1
-# 0 2
-# 0 1
-# 1 2
-# 20. ¿Qué expresión es verdadera cuando edad = 18 y inscrito = False?
-# *
-# edad < 18 and inscrito
-# edad > 18 or inscrito
-# edad != 18
-# edad >= 18 and not inscrito
+# Guía de Ejercicios: Lógica Fundamental
 
-# II. Interpretación de código — 16 puntos
-# Analicen el código y seleccionen el resultado. Los datos de entrada se indican cuando corresponda.
-# 21. Si se ingresan 3.0 y 5.0, ¿qué imprime el programa al final?
-# *
-a = float(input("Primera nota: "))
-b = float(input("Segunda nota: "))
-promedio = (a + b) / 2
-if promedio >= 6:
-    print("Sobresaliente")
-elif promedio >= 4:
-    print(f"Aprobado: {promedio}")
+# I. Interacción y Condicionales (Básico)
+# 1. Números Pares Dinámicos
+# Desarrolla un programa que solicite al usuario cuántos números pares desea ver ($n$).
+# El programa debe imprimir los primeros $n$ números pares positivos.
+cantidad = int(input("Ingrese cuantos numeros pares desea ver: "))
+numeros_par = 2
+
+if cantidad >= 1:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 2:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 3:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 4:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 5:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 6:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 7:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 8:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 9:
+    print(numeros_par)
+    numeros_par += 2
+if cantidad >= 10:
+    print(numeros_par)
+    numeros_par += 2
+
+# 2. Verificador de Edad y Acceso
+# Pide al usuario su año de nacimiento. Calcula su edad y muestra si es mayor de edad (18+). 
+# Si tiene menos de 18, indica cuántos años le faltan para la mayoría de edad.
+anio_nacimiento = int(input("Ingrese su anio de nacimiento: "))
+anio_actual = 2026
+edad_usuario = anio_actual - anio_nacimiento
+mayoria_edad = 18
+anios_faltantes = mayoria_edad - edad_usuario
+
+if edad_usuario >= 18 and anios_faltantes <= 0:
+    print(f"Usted tiene {edad_usuario} años de edad. Tiene la mayoria de edad.")
+elif edad_usuario < 18 and anios_faltantes >= 1:
+    print(f"Usted tiene {edad_usuario} años de edad. Le faltan {anios_faltantes} años para la mayoria de edad.")
 else:
-    print("Reprobado")
-# Reprobado
-# Aprobado: 4.0
-# Sobresaliente
-# Aprobado: 8.0
-# 22. ¿Cuál es la última línea que se imprime?
-# *
-archivo = "Informe FINAL.PY".lower()
-partes = archivo.split(" ")
-nombre = "_".join(partes)
-if nombre.endswith(".py"):
-    print(nombre)
+    print(f"Ingrese valores validos.")
+
+# 3. Calculadora de Descuentos
+# Solicita el precio de un producto y la cantidad comprada. Si el total supera los $100, 
+# aplica un 15% de descuento. Muestra el subtotal, el descuento aplicado y el total final.
+precio_producto = float(input("Ingrese precio de un producto: "))
+cantidad_comprada = int(input("Ingrese cantidad comprada del producto: "))
+
+subtotal = precio_producto * cantidad_comprada
+descuento_aplicado = 0
+
+if subtotal > 100:
+    descuento_aplicado = subtotal * 0.15
+
+total_final = subtotal - descuento_aplicado
+print(f"""Subtotal: {subtotal}
+      Descuento aplicado: {descuento_aplicado}
+      Total final: {total_final}""")
+
+# 4. Clasificador de Números
+# Pide un número al usuario e indica si es: Positivo-Par, Positivo-Impar, Negativo-Par, 
+# Negativo-Impar o Cero.
+num = int(input("Ingrese un número: "))
+if num == 0:
+    print(f"El número es Cero")
+elif num > 0 and num % 2 == 0:
+    print(f"El número es Positivo-Par")
+elif num > 0 and num % 2 != 0:
+    print(f"El número es Positivo-Impar")
+elif num < 0 and num % 2 == 0:
+    print(f"El número es Negativo-Par")
 else:
-    print("Inválido")
-# informe_final.py
-# informe final.py
-# Informe_FINAL.PY
-# Inválido
-# 23. ¿Qué imprime la lista invertida?
-# *
-nombres = ["Ana", "Luis", "Eva"]
+    print(f"El número es Negativo-Impar")
+
+
+# II. Iteraciones y Bucles (Intermedio)
+# 5. Tabla de Multiplicar Personalizada
+# Solicita un número entero y muestra su tabla de multiplicar del 1 al 12, pero solo 
+# muestra los resultados que sean múltiplos de 3.
+entero = int(input("Ingrese un número entero para su tabla de multiplicar: "))
+if (entero * 1) % 3 == 0: 
+   print(f"{entero} x 1 = {entero * 1}")
+if (entero * 2) % 3 == 0: 
+   print(f"{entero} x 2 = {entero * 2}")
+if (entero * 3) % 3 == 0: 
+   print(f"{entero} x 3 = {entero * 3}")
+if (entero * 4) % 3 == 0: 
+   print(f"{entero} x 4 = {entero * 4}")
+if (entero * 5) % 3 == 0: 
+   print(f"{entero} x 5 = {entero * 5}")
+if (entero * 6) % 3 == 0: 
+   print(f"{entero} x 6 = {entero * 6}")
+if (entero * 7) % 3 == 0: 
+   print(f"{entero} x 7 = {entero * 7}")
+if (entero * 8) % 3 == 0: 
+   print(f"{entero} x 8 = {entero * 8}")
+if (entero * 9) % 3 == 0: 
+   print(f"{entero} x 9 = {entero * 9}")
+if (entero * 10) % 3 == 0: 
+   print(f"{entero} x 10 = {entero * 10}")
+if (entero * 11) % 3 == 0: 
+   print(f"{entero} x 11 = {entero * 11}")
+if (entero * 12) % 3 == 0: 
+   print(f"{entero} x 12 = {entero * 12}")
+
+# 6. Sumatoria con Centinela
+# Crea un programa que pida números continuamente y los sume. El ciclo debe terminar 
+# cuando el usuario ingrese un número negativo. Al final, muestra la suma total (sin incluir el negativo).
+suma = 0
+num1 = float(input("Ingrese número 1: "))
+if num1 >= 0:
+    suma += num1
+    num2 = float(input("Ingrese número 2: "))
+    if num2 >= 0:
+        suma += num2
+        num3 = float(input("Ingrese número 3: "))
+        if num3 >= 0:
+            suma += num3
+print(f"La suma total es {suma}")
+
+# 7. Contador de Vocales
+# Pide al usuario una frase o palabra. Utiliza un bucle para recorrer la cadena y contar cuántas vocales tiene en total.
+frase = input("Ingrese una frase o palabra: ").lower()
+len = len(frase)
+lenSinVocales = frase.replace("a", "").replace("e", "").replace("i", "").replace("o", "").replace("u", "")
+vocales = len - len(lenSinVocales)
+print(f"La frase o palabra tiene {vocales} vocales en total")
+
+# 8. Validación de Contraseña
+# Define una contraseña en una variable. Pide al usuario que la intente adivinar. 
+# Tienes un máximo de 3 intentos; si falla los 3, bloquea el acceso.
+contrasena = "python123"
+intento1 = input("Ingrese la contraseña: ")
+if intento1 == contrasena:
+    print(f"Contraseña válida")
+else:
+    print(f"Contraseña incorrecta. Intentos restantes 2")
+    intento2 = input("Ingrese la contraseña: ")
+    if intento2 == contrasena:
+        print(f"Contraseña válida")
+    else:
+        print(f"Contraseña incorrecta. Intentos restantes 1")
+        intento3 = input("Ingrese la contraseña: ")
+        if intento3 == contrasena:
+            print(f"Contraseña válida")
+        else:
+            print(f"Acceso bloqueado")
+
+
+# III. Manejo de Arreglos / Listas (Avanzado)
+# 9. Registro de Nombres
+# Crea un arreglo vacío. Pide al usuario que ingrese 5 nombres. Guárdalos en el arreglo y, al final, 
+# imprímelos en orden inverso al que fueron ingresados.
+nombres = []
+nombres.append(input("Ingrese el primer nombre: "))
+nombres.append(input("Ingrese el segundo nombre: "))
+nombres.append(input("Ingrese el tercer nombre: "))
+nombres.append(input("Ingrese el cuarto nombre: "))
+nombres.append(input("Ingrese el quinto nombre: "))
 nombres.reverse()
-if nombres.index("Ana") == 2:
-    print(nombres[0])
-else:
-    print("Ana")
-# Ana
-# Luis
-# Eva
-# 2
-# 24. ¿Qué imprime la comparación de secuencias?
-# *
-t = (9, 3, 6)
-a = [9, 3, 6]
-b = sorted(a)
-a.sort(reverse=True)
-if sum(t) == 18 and max(t) - min(t) == 6:
-    print(b[0], a[0], t[:2])
-else:
-    print("Error")
-# 9 3 (9, 3)
-# 3 9 [9, 3]
-# Error
-# 3 9 (9, 3)
-# 25. ¿Qué imprime el validador de código?
-# *
-codigo = "AB12"
-if len(codigo) == 4 and codigo.isalnum() and not codigo.isalpha():
-    print("Válido")
-elif codigo.isdigit() or codigo.islower():
-    print("Revisar")
-else:
-    print("Inválido")
-# Válido
-# Revisar
-# Inválido
-# False
-# 26. ¿Qué imprime la consulta de cursos?
-# *
-usuarios = {"u1": {"edad": 18, "cursos": ["Python", "Web"]}}
-u = usuarios["u1"]
-if u["edad"] >= 18 and "Python" in u["cursos"]:
-    print(u["cursos"][1])
-else:
-    print("Sin acceso")
-# Python
-# Sin acceso
-# u1
-# Web
-# 27. ¿Qué imprime la consulta de stock?
-# *
-stock = {"a": 2, "b": 4, "c": 1}
-x = stock.pop("b")
-del stock["c"]
-if "b" not in stock and x == 4:
-    print(len(stock))
-else:
-    print(0)
-# 0
-# 1
-# 2
-# 4
-# 28. ¿Qué imprime el programa, en orden?
-# *
-n = 25
-if n > 10:
-    print("A")
-if n > 20:
-    print("B")
-elif n > 5:
-    print("C")
-else:
-    print("D")
-# A
-# B
-# A, B
-# A, B, C
+print(f"Nombres en orden inverso: {nombres}")
 
-# III. Detectar y corregir errores — 15 puntos
-# Para cada ejercicio escriban: 1) error, 2) código completo corregido y 3) explicación breve.
-# 29. Corrijan la sintaxis de la condición.
-# *
-edad = 18
-if edad >= 18:
-    print("Mayor de edad")
-else:
-    edad = 18
-    print("Menor de edad")
-if edad >= 18:
-    print("Mayor de edad")
-else:
-    print("Menor de edad")
-# 30. Corrijan la comparación del código de acceso.
-# *
-codigo = "PY2026"
-if codigo == "PY2026":
-    print("Correcto")
-else:
-    print("Incorrecto")
-codigo = "PY2026"
-if codigo == "PY2026":
-    print("Correcto")
-else:
-    print("Incorrecto")
-# 31. Corrijan el programa para aceptar una nota decimal.
-# *
-nota = input("Nota: ")
-if nota >= 4.0:
-    print("Aprobado")
-else:
-    print("Reprobado")
-
-# Supongan que se ingresa un número válido entre 1 y 7. No se exige validar texto.
-nota = float(input("Nota: "))
-if nota >= 4.0:
-    print("Aprobado")
-else:
-    print("Reprobado")
-# 32. Corrijan la actualización sin convertir la tupla en lista.
-# *
-niveles = ("básico", "medio")
-niveles[1] = "avanzado"
-if niveles[1] == "avanzado":
-    print(niveles)
-niveles = ["básico", "medio"]
-niveles[1] = "avanzado"
-if niveles[1] == "avanzado":
-    print(niveles)
-# 33. Corrijan el mensaje sin eliminar el número de la salida.
-# *
-cantidad = 3
-if cantidad > 0:
-    print("Productos: " + cantidad)
-else:
-    print("Sin productos")
-cantidad = 3
-if cantidad > 0:
-    print("Cantidad de Productos: ", cantidad)
-else:
-    print("Sin productos")
-
-
-# IV. Completar código — 16 puntos
-# Completen únicamente los cuatro espacios marcados con ___ en cada programa. Cada espacio equivale a 1 punto. Peguen el código completo, sin modificar las demás instrucciones y respetando la indentación. Se aceptan soluciones equivalentes.
-# 34. Completen un cálculo de promedio de dos notas.
-# *
-a = float(input("Nota 1: "))
-b = float(input("Nota 2: "))
-
+# 10. Promedio de Notas
+# Solicita al usuario cuántas notas desea ingresar. Almacena cada nota en un arreglo. 
+# Al finalizar, calcula y muestra el promedio, la nota más alta y la más baja.
 notas = []
-notas.append(a)
-notas.append(b)
+notas.append(float(input("Ingrese la nota 1: ")))
+notas.append(float(input("Ingrese la nota 2: ")))
+notas.append(float(input("Ingrese la nota 3: ")))
+promedio = sum(notas) / len(notas)
+print(f"""El promedio de las notas es {promedio}
+La nota más alta es {max(notas)}
+La nota más baja es {min(notas)}""")
 
-prom = (notas[0] + notas[1]) / len(notas)
+# 11. Filtro de Arreglos
+# Dado un arreglo de números generado por el usuario, crea un nuevo arreglo que contenga 
+# solo los números que sean mayores a 50. Muestra ambos arreglos.
+arreglo = []
+arreglo.append(float(input("Ingrese número 1: ")))
+arreglo.append(float(input("Ingrese número 2: ")))
+arreglo.append(float(input("Ingrese número 3: ")))
+arregloNuevo = []
+if arreglo[0] > 50: arregloNuevo.append(arreglo[0])
+if arreglo[1] > 50: arregloNuevo.append(arreglo[1])
+if arreglo[2] > 50: arregloNuevo.append(arreglo[2])
+print(f"Números: {arreglo}")
+print(f"Números mayores a 50: {arregloNuevo}")
 
-if prom >= 4:
-    print("Aprobado")
+# 12. Buscador de Elementos
+# Crea una lista de 10 ciudades. Pide al usuario que ingrese el nombre de una ciudad y 
+# el programa debe decir si la ciudad se encuentra en la lista y en qué índice (posición) está.
+ciudades = ["santiago", "valparaiso", "concepcion", "arica", "iquique", "antofagasta", "la serena", "talca", "temuco", "punta arenas"]
+busqueda = input("Ingrese el nombre de la ciudad a buscar: ").lower()
+if busqueda == ciudades[0]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 0")
+elif busqueda == ciudades[1]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 1")
+elif busqueda == ciudades[2]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 2")
+elif busqueda == ciudades[3]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 3")
+elif busqueda == ciudades[4]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 4")
+elif busqueda == ciudades[5]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 5")
+elif busqueda == ciudades[6]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 6")
+elif busqueda == ciudades[7]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 7")
+elif busqueda == ciudades[8]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 8")
+elif busqueda == ciudades[9]:
+    print(f"La ciudad {busqueda} se encuentra en la lista en la posicion 9")
 else:
-    print("Reprobado")
+    print(f"La ciudad {busqueda} no se encuentra en la lista")
 
-# Supongan entradas numéricas válidas. El promedio debe ser al menos 4.0 para aprobar.
+# IV. Retos de Lógica Combinada
+# 13. Simulación de Inventario
+# Crea dos arreglos: uno para nombres_productos y otro para precios. Permite al usuario 
+# ingresar 3 productos con sus precios. Luego, muestra una lista formateada: Producto: [Nombre] - Precio: $[Valor].
+nombres_productos = []
+precios = []
+nombres_productos.append(input("Ingrese el nombre del producto 1: "))
+precios.append(float(input("Ingrese el precio del producto 1: ")))
+nombres_productos.append(input("Ingrese el nombre del producto 2: "))
+precios.append(float(input("Ingrese el precio del producto 2: ")))
+nombres_productos.append(input("Ingrese el nombre del producto 3: "))
+precios.append(float(input("Ingrese el precio del producto 3: ")))
+print(f"Producto: {nombres_productos[0]} - Precio: ${precios[0]}")
+print(f"Producto: {nombres_productos[1]} - Precio: ${precios[1]}")
+print(f"Producto: {nombres_productos[2]} - Precio: ${precios[2]}")
 
-# 35. Completen el validador de archivos.
-# *
-archivo = input("Archivo: ").lower()
-if archivo.endswith(".py") and len(archivo) > 3:
-    print("Archivo Python")
-else:
-    print("Archivo inválido")
+# 14. Generador de Lista de Compras
+# Usa un bucle while para que el usuario agregue artículos a una lista de compras. 
+# El proceso termina cuando el usuario escribe "terminar". Al final, muestra la lista ordenada alfabéticamente.
+lista_compras = []
+articulo1 = input("Agregue un articulo o escriba terminar: ")
+if articulo1 != "terminar":
+    lista_compras.append(articulo1)
+    articulo2 = input("Agregue un articulo o escriba terminar: ")
+    if articulo2 != "terminar":
+        lista_compras.append(articulo2)
+        articulo3 = input("Agregue un articulo o escriba terminar: ")
+        if articulo3 != "terminar":
+            lista_compras.append(articulo3)
+lista_compras.sort()
+print(f"Lista de compras ordenada: {lista_compras}")
 
-# Debe aceptar extensiones .PY y .py, pero no un nombre vacío antes de la extensión.
+# 15. Análisis de Temperaturas
+# Solicita las temperaturas de los 7 días de la semana y guárdalas en un arreglo. Muestra:
+# El promedio semanal.
+# Cuántos días la temperatura fue superior a 25 grados.
+# El día con la temperatura más baja (asumiendo que el índice 0 es Lunes).
+dias_semana = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"]
+temperaturas = []
+temperaturas.append(float(input("Ingrese la temperatura del Lunes: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Martes: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Miercoles: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Jueves: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Viernes: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Sabado: ")))
+temperaturas.append(float(input("Ingrese la temperatura del Domingo: ")))
+promedioSemanal = sum(temperaturas) / len(temperaturas)
 
-# 36. Completen la consulta de productos disponibles; si existe, muestren su índice, de lo contrario indiquen que no está disponible.
-# *
-tienda = {"productos": ["pan", "leche", "arroz"]}
-p = input("Producto: ").lower()
-productos = tienda["productos"]
-if p in productos:
-    pos = productos.index(p)
-    print(f"Posición: {pos}")
-else:
-    print("No disponible")
+sobre25 = 0
+if temperaturas[0] > 25: sobre25 += 1
+if temperaturas[1] > 25: sobre25 += 1
+if temperaturas[2] > 25: sobre25 += 1
+if temperaturas[3] > 25: sobre25 += 1
+if temperaturas[4] > 25: sobre25 += 1
+if temperaturas[5] > 25: sobre25 += 1
+if temperaturas[6] > 25: sobre25 += 1
 
+minima = min(temperaturas)
+indice = temperaturas.index(minima)
+diaMasFrio = dias_semana[indice]
 
-# 37. Completen la actualización de stock.
-# *
-stock = {"pan": 5, "leche": 3}
-p = input("Producto: ").lower()
-c = input("Cantidad a agregar: ")
-if p in stock and c.isdigit():
-    cantidad = int(c)
-    actual = stock.get(p)
-    stock.update({p: actual + cantidad})
-    print(stock[p])
-else:
-    print("Dato inválido")
-
-# Supongan entradas con caracteres ASCII. Se permite agregar cero unidades.
-
-# V. Desafíos prácticos integradores — 33 puntos
-# Desarrollen, ejecuten y prueben cada programa en Python. Peguen el código completo. No necesitan ciclos ni funciones propias.
-
-# 38. Desafío 1 — Sistema de clasificación académica
-# *
-# Soliciten el nombre y tres notas decimales. Guarden las notas en una lista. 
-# Si alguna está fuera de 1.0 a 7.0 inclusive, informen que los datos no son válidos y no calculen resultados. 
-# Si son válidas, calculen el promedio, la nota mayor y la menor. 
-# Clasifiquen el promedio sin redondearlo previamente: sobresaliente desde 6.0; 
-# aprobado desde 4.0 hasta menos de 6.0; reprobado por debajo de 4.0. Muestren nombre, 
-# promedio con dos decimales, mayor, menor y clasificación con f-strings.
-nombre = input("Ingrese nombre: ")
-nota1 = float(input("Ingrese nota 1: "))
-nota2 = float(input("Ingrese nota 2: "))
-nota3 = float(input("Ingrese nota 3: "))
-notas = [nota1, nota2, nota3]
-
-if nota1 < 1.0 or nota1 > 7.0 or nota2 < 1.0 or nota2 > 7.0 or nota3 < 1.0 or nota3 > 7.0:
-    print("Los datos no son validos")
-else:
-    promedio = sum(notas) / len(notas)
-    notaMayor = max(notas)
-    notaMenor = min(notas)
-    if promedio >= 6.0:
-        clasificacion = "Sobresaliente"
-    elif promedio >= 4.0:
-        clasificacion = "Aprobado"
-    else:
-        clasificacion = "Reprobado"
-    print(f"""Nombre: {nombre}
-    Promedio: {promedio}
-    Nota mayor: {notaMayor}
-    Nota menor: {notaMenor}
-    Clasificacion: {clasificacion}""")
-
-
-
-
-
-# 39. Desafío 2 — Sistema de compra y descuentos
-# *
-# Creen el catálogo {"cuaderno": 2000, "lapiz": 1000, "mochila": 15000} en pesos chilenos. 
-# Soliciten nombre del cliente, producto y cantidad. Usen lower() para normalizar el producto y 
-# al menos otro método de strings para el nombre o la cantidad. Verifiquen que el producto exista y 
-# que la cantidad sea un entero positivo. Supongan que se ingresan cantidades en formato entero 
-# (pueden ser negativas). Si los datos son válidos calculen subtotal y descuento: 
-# desde $30.000, 15%; desde $15.000 y menos de $30.000, 10%; por debajo de $15.000, 0%. 
-# Muestren cliente, producto, cantidad, subtotal, descuento en pesos y total. 
-# Si hay un error, informen el motivo y no calculen la venta.
-catalogo = {"cuaderno": 2000, "lapiz": 1000, "mochila": 15000}
-
-cliente = input("Nombre del cliente: ")
-producto = input("Producto: ").lower()
-cantidad_ingresada = input("Cantidad: ")
-
-if producto not in catalogo:
-    print("Error: El producto no existe en el catalogo")
-elif not cantidad_ingresada.isdigit():
-    print("Error: La cantidad debe ser un numero positivo")
-elif int(cantidad_ingresada) == 0:
-    print("Error: La cantidad no puede ser cero")
-else:
-    cantidad = int(cantidad_ingresada)
-    precio = catalogo[producto]
-    subtotal = precio * cantidad
-    if subtotal >= 30000:
-        descuento = subtotal * 0.15
-    elif subtotal >= 15000:
-        descuento = subtotal * 0.10
-    else:
-        descuento = 0
-    total = subtotal - descuento
-    print(f"""Cliente: {cliente}
-    Producto: {producto}
-    Cantidad: {cantidad}
-    Subtotal: {subtotal}
-    Descuento: {descuento}
-    Total: {total}""")
-
-
-
-
-
-# 40. Desafío 3 — Acceso a evento tecnológico
-# *
-# Soliciten nombre ficticio, edad entera, categoría, inscripción (si/no, sin tilde) y código. 
-# Normalicen categoría e inscripción con lower(). Almacenen los datos en un diccionario y 
-# definan una tupla con las categorías permitidas: estudiante y expositor. 
-# Supongan que el código contiene únicamente caracteres ASCII. 
-# El código debe tener exactamente seis caracteres alfanuméricos, 
-# e iniciar con dos letras "LV" mayúsculas (pueden usar slicing). 
-# El acceso requiere edad entre 15 y 99 inclusive, categoría permitida, inscripción "si" y código válido. 
-# Si hay varios problemas, informen el primero según este orden: 
-# edad, categoría, inscripción ("no" o valor distinto de "si"), código. 
-# Si todo se cumple muestren acceso autorizado y el nombre. Utilicen if/elif/else y operadores lógicos.
+print(f"Promedio de temperatura semanal: {promedioSemanal}")
+print(f"Dias con temperatura superior a 25 grados: {sobre25}")
+print(f"El dia con la temperatura mas baja fue el {diaMasFrio} con {minima} grados")
